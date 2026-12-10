@@ -19,9 +19,15 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Python / Notebook caches (if notebooks or model scripts are added later)
+# Python / Notebook caches
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Presentations & slide assets (kept locally, excluded from Git)
+*.pptx
+presentation/
+assets_presentation/
+generate_presentation_gru.py
