@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Local environment & logs
+*.local
+.env
+.env.*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python / Notebook caches (if notebooks or model scripts are added later)
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/

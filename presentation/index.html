@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Présentation — Prévision du trafic routier à Londres (IUTF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-phase="intro">
+  <!-- Barre de progression fine tout en haut -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <div class="deck-shell">
+    <!-- Barre supérieure façon PowerPoint / Keynote -->
+    <header class="deck-topbar">
+      <div class="topbar-left">
+        <button id="btn-toggle-menu" class="hud-btn" type="button" title="Afficher le sommaire des 9 diapositives (touche M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Sommaire</span>
+        </button>
+
+        <div class="phase-nav" aria-label="Plan en 3 grandes étapes">
+          <button type="button" class="phase-pill" data-target-phase="intro" data-goto="0">Intro</button>
+          <span class="phase-sep">›</span>
+          <button type="button" class="phase-pill" data-target-phase="comprendre" data-goto="1">01 Comprendre</button>
+          <span class="phase-sep">›</span>
+          <button type="button" class="phase-pill" data-target-phase="preparer" data-goto="4">02 Préparer</button>
+          <span class="phase-sep">›</span>
+          <button type="button" class="phase-pill" data-target-phase="evaluer" data-goto="6">03 Évaluer</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-toggle-anim" class="hud-btn" type="button" title="Basculer animations fluides / instantanées (touche A)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span id="anim-label">Animations</span>
+        </button>
+
+        <button id="btn-toggle-oral" class="hud-btn" type="button" title="Afficher / masquer ma note orale (touche O)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+          </svg>
+          <span>Note orale (O)</span>
+        </button>
+
+        <button id="btn-fullscreen" class="hud-btn hud-btn-icon" type="button" title="Plein écran (touche F)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scène PowerPoint centrée 16:9 -->
+    <main class="viewport-stage">
+      <!-- Flèche gauche flottante façon PowerPoint -->
+      <button id="edge-prev" class="edge-arrow edge-arrow-left" type="button" title="Diapositive précédente (←)" aria-label="Diapositive précédente">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <!-- Cadre Diapositive 16:9 -->
+      <div class="slide-frame" id="slide-frame" aria-live="polite">
+        <div id="slide-stage" class="slide-inner"></div>
+      </div>
+
+      <!-- Flèche droite flottante façon PowerPoint -->
+      <button id="edge-next" class="edge-arrow edge-arrow-right" type="button" title="Diapositive suivante (→ ou Espace)" aria-label="Diapositive suivante">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </main>
+
+    <!-- Barre inférieure de contrôle diaporama -->
+    <footer class="deck-bottombar">
+      <div class="bottom-left">
+        <button id="btn-prev" class="ctrl-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Précédente</span>
+        </button>
+        <span class="kbd-tip"><kbd>←</kbd> <kbd>→</kbd> ou <kbd>Espace</kbd></span>
+      </div>
+
+      <div class="bottom-center">
+        <div id="step-dots" class="step-dots"></div>
+        <span id="step-counter" class="step-counter num">1 / 9</span>
+      </div>
+
+      <div class="bottom-right">
+        <button id="btn-next" class="ctrl-btn ctrl-btn-primary" type="button">
+          <span id="btn-next-label">Suivante</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Tiroir flottant « Note orale » (Mode Présentateur PowerPoint) -->
+  <aside id="oral-drawer" class="oral-drawer" aria-label="Ma note orale">
+    <div class="oral-drawer-head">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <span class="oral-pill">🎤 Ce que je dis à l’oral</span>
+        <span id="oral-slide-ref" class="oral-ref">Diapositive 1 / 9</span>
+      </div>
+      <button id="btn-close-oral" class="hud-btn hud-btn-icon" type="button" title="Fermer la note orale (O)">✕</button>
+    </div>
+    <p id="oral-drawer-text" class="oral-drawer-text"></p>
+  </aside>
+
+  <!-- Overlay Sommaire / Mode Trieuse de diapositives PowerPoint -->
+  <div id="menu-backdrop" class="menu-backdrop" aria-hidden="true"></div>
+  <aside id="menu-drawer" class="menu-drawer" aria-label="Sommaire interactif des diapositives">
+    <div class="menu-drawer-head">
+      <div>
+        <div class="menu-title">Plan de ma présentation</div>
+        <div class="menu-sub">9 diapositives · 3 grandes étapes</div>
+      </div>
+      <button id="btn-close-menu" class="hud-btn hud-btn-icon" type="button" title="Fermer le sommaire (Échap)">✕</button>
+    </div>
+    <nav id="menu-list" class="menu-list"></nav>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
