@@ -153,6 +153,10 @@ export async function tryLoadLocalArtifacts(): Promise<{
   rows: PredictionRow[] | null
   config: Partial<ModelConfig> | null
 }> {
+  if (!import.meta.env.DEV) {
+    return { rows: null, config: null }
+  }
+
   let config: Partial<ModelConfig> | null = null
   let rows: PredictionRow[] | null = null
 
